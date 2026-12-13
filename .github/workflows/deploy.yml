@@ -1,0 +1,38 @@
+
+name: Deploy Website to AWS EC2
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to EC2
+    runs-on: [self-hosted, linux, x64]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Runner
+        run: |
+          echo "Running on self-hosted EC2 runner"
+          hostname
+          whoami
+
+      - name: Deploy Website
+        run: |
+          sudo mkdir -p /var/www/html
+          cp index.html /var/www/html/index.html
+
+      - name: Restart Nginx
+        run: |
+          sudo systemctl restart nginx
+
+      - name: Deployment Successful
+        run: |
+          echo "Website deployed successfully!"
